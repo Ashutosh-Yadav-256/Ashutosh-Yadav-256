@@ -1,4 +1,4 @@
-![Ashutosh Yadav, founder of Cmplxity, beside an ASCII rendering of his GitHub avatar](assets/profile-banner.png)
+![Ashutosh Yadav, founder of Cmplxity, beside an ASCII illustration of connected nodes](assets/terminal-banner.png)
 
 I build distributed backends, developer tools, and multilingual AI systems.
 
