@@ -2,7 +2,7 @@ name: Refresh winter contribution trail
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "2-57/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
         run: python3 scripts/update_winter_trail.py
       - name: Publish a changed snapshot
         run: |
-          git add -- assets/winter-trail.svg assets/winter-calendar.svg docs/winter-data.json
+          git add -- README.md assets/winter-live/ docs/winter-data.json
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh winter trail contribution total'
           git push origin HEAD:main

@@ -1,5 +1,6 @@
 """Refresh the winter trail from the total visible on the GitHub profile."""
 from datetime import date, datetime, timedelta, timezone
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -178,11 +179,47 @@ def make_calendar(total, days):
 """
 
 
+def publish_images(root, images):
+    """Use a different image URL whenever GitHub activity changes."""
+    readme = root / "README.md"
+    current = readme.read_text(encoding="utf-8")
+    updated = current
+    directory = root / "assets" / "winter-live"
+    directory.mkdir(exist_ok=True)
+
+    for name, svg in images.items():
+        reference = re.compile(
+            rf"(?<=\()(assets/{name}\.svg|assets/winter-live/{name}-[a-f0-9]{{12}}\.svg)(?=\))"
+        )
+        matches = reference.findall(updated)
+        if len(matches) != 1:
+            raise ValueError(f"Expected one {name} link in README.md.")
+
+        digest = sha256(svg.encode("utf-8")).hexdigest()[:12]
+        output = directory / f"{name}-{digest}.svg"
+        output.write_text(svg, encoding="utf-8", newline="\n")
+        updated = reference.sub(output.relative_to(root).as_posix(), updated)
+
+    if current == updated:
+        return
+    readme.write_text(updated, encoding="utf-8", newline="\n")
+
+    # Preserve the preceding image so an already-cached README still renders briefly.
+    for name in images:
+        for image in directory.glob(f"{name}-*.svg"):
+            if re.fullmatch(rf"{name}-[a-f0-9]{{12}}\.svg", image.name):
+                ref = image.relative_to(root).as_posix()
+                if ref not in current and ref not in updated:
+                    image.unlink()
+
+
 def main():
     data_path = ROOT / "docs" / "winter-data.json"
-    card_path = ROOT / "assets" / "winter-trail.svg"
-    calendar_path = ROOT / "assets" / "winter-calendar.svg"
     total, days = fetch_calendar()
+    publish_images(ROOT, {
+        "winter-trail": make_card(total),
+        "winter-calendar": make_calendar(total, days),
+    })
     snapshot = {
         "contributions": total,
         "milestones": list(MILESTONES),
@@ -192,8 +229,6 @@ def main():
     if stable != snapshot or set(previous) != set(snapshot) | {"updatedAt"}:
         snapshot["updatedAt"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
         data_path.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8", newline="\n")
-    card_path.write_text(make_card(total), encoding="utf-8", newline="\n")
-    calendar_path.write_text(make_calendar(total, days), encoding="utf-8", newline="\n")
     print(f"{total:,} contributions in the past year")
 
 

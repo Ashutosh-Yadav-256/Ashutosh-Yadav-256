@@ -1,6 +1,7 @@
 "use strict";
 
 const snapshotUrl = "https://raw.githubusercontent.com/Ashutosh-Yadav-256/Ashutosh-Yadav-256/main/docs/winter-data.json";
+const pollInterval = 30_000;
 const number = new Intl.NumberFormat("en-US");
 const dateTime = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata"
@@ -62,7 +63,7 @@ function display(data) {
 }
 
 async function load(url) {
-  const response = await fetch(url, {cache: "no-cache"});
+  const response = await fetch(url, {cache: "no-store"});
   if (!response.ok) throw new Error("Contribution data is unavailable.");
   const data = await response.json();
   if (!Number.isInteger(data.contributions) || data.contributions < 0 ||
@@ -73,7 +74,9 @@ async function load(url) {
 }
 
 function refresh() {
-  return load(snapshotUrl).catch(() => {
+  const url = new URL(snapshotUrl);
+  url.searchParams.set("poll", String(Math.floor(Date.now() / pollInterval)));
+  return load(url).catch(() => {
     if (!snapshot) byId("next").textContent = "GitHub data is temporarily unavailable.";
   });
 }
@@ -93,4 +96,7 @@ tick();
 setInterval(tick, 1000);
 load("./winter-data.json").catch(() => undefined);
 refresh();
-setInterval(() => { if (!document.hidden) refresh(); }, 60_000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refresh();
+});
+setInterval(() => { if (!document.hidden) refresh(); }, pollInterval);
