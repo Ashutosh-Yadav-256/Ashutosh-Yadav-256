@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1729">
+<title>The 50K Sleigh Run | Ashutosh Yadav</title>
+<style>
+:root {
+  color-scheme:dark;
+  --ink:#edf6fc;
+  --muted:#aabed0;
+  --mint:#a3dfbf;
+  --gold:#ffda9a;
+  --line:#395461;
+  --glass:#101f31;
+  --mono:ui-monospace,Consolas,monospace;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:system-ui,sans-serif;
+  color:var(--ink);
+  background:radial-gradient(ellipse at 83% 12%,#21474c 0%,transparent 49%),linear-gradient(155deg,#101d36,#0a1323 62%);
+  line-height:1.5;
+}
+main {
+  width:min(1120px,calc(100% - 48px));
+  margin:0 auto;
+  padding:36px 0 52px;
+  position:relative;
+}
+a {
+  color:var(--mint);
+  text-underline-offset:.22em;
+}
+a:focus-visible,button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+header {
+  margin:44px 0 32px;
+}
+.label {
+  color:var(--gold);
+  font:700 .76rem/1.6 var(--mono);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+h1,h2,p {
+  margin:0;
+}
+h1 {
+  font-size:clamp(2.6rem,7vw,5.4rem);
+  line-height:1.04;
+  letter-spacing:-.068em;
+  margin:8px 0 10px;
+}
+h2 {
+  font-size:clamp(1.45rem,3vw,2.1rem);
+  letter-spacing:-.04em;
+  line-height:1.16;
+  margin:7px 0 14px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:18px;
+}
+article {
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--glass);
+  padding:clamp(20px,3vw,33px);
+}
+.muted {
+  color:var(--muted);
+}
+.count {
+  font-size:clamp(2.9rem,7vw,5rem);
+  font-weight:700;
+  letter-spacing:-.06em;
+  line-height:1.05;
+  font-variant-numeric:tabular-nums;
+}
+.next {
+  margin-top:7px;
+  color:var(--gold);
+  font:700 .9rem/1.5 var(--mono);
+}
+.track {
+  position:relative;
+  margin:38px 0 12px;
+  --position:0%;
+}
+progress {
+  appearance:none;
+  width:100%;
+  height:9px;
+  display:block;
+  border:0;
+  border-radius:12px;
+  overflow:hidden;
+  background:#293d4d;
+}
+progress::-webkit-progress-bar {
+  background:#293d4d;
+}
+progress::-webkit-progress-value {
+  background:linear-gradient(90deg,#5daea9,#c8e8a5);
+  border-radius:12px;
+}
+progress::-moz-progress-bar {
+  background:linear-gradient(90deg,#5daea9,#c8e8a5);
+  border-radius:12px;
+}
+.sleigh {
+  position:absolute;
+  width:38px;
+  height:22px;
+  left:clamp(19px,var(--position),calc(100% - 19px));
+  bottom:13px;
+  transform:translateX(-50%);
+  color:var(--gold);
+}
+.stops {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+  margin:14px 0 12px;
+}
+.stops button {
+  min-width:0;
+  padding:8px 2px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#142638;
+  color:var(--muted);
+  font:700 .84rem/1.2 var(--mono);
+  cursor:pointer;
+}
+.stops button[data-reached=true] {
+  background:#1c3b35;
+  color:var(--mint);
+}
+.stops button[aria-pressed=true] {
+  border-color:var(--gold);
+  color:var(--gold);
+}
+#checkpoint {
+  min-height:1.6em;
+  color:var(--muted);
+  font-size:.86rem;
+}
+.clock {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  margin:25px 0;
+}
+.unit {
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#0d1b2a;
+  text-align:center;
+  padding:11px 2px;
+}
+.unit strong {
+  display:block;
+  font:700 clamp(1.18rem,4vw,1.85rem)/1.2 var(--mono);
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+}
+.unit span {
+  font-size:clamp(.62rem,1.5vw,.82rem);
+  color:var(--muted);
+}
+footer {
+  margin-top:21px;
+  font-size:.86rem;
+  color:var(--muted);
+}
+footer a {
+  margin-right:10px;
+}
+#snow {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+#snow i {
+  position:absolute;
+  top:-18px;
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  background:#d8f5ff;
+  opacity:var(--alpha);
+  animation:fall var(--speed) linear var(--delay) infinite;
+}
+@keyframes fall {
+  to {
+    transform:translate(50px,calc(100vh + 24px));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #snow {
+    display:none;
+  }
+}
+@media(max-width:780px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+  header {
+    margin:34px 0 24px;
+  }
+}
+@media(max-width:410px) {
+  main {
+    width:calc(100% - 28px);
+    padding-top:24px;
+  }
+}
+</style>
+<script src="./trail.js" defer></script>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main>
+<a href="https://github.com/Ashutosh-Yadav-256">← Back to GitHub profile</a>
+<header>
+  <p class="label">Ashutosh Yadav</p>
+  <h1>The 50K Sleigh Run</h1>
+  <p class="muted">Five checkpoints on the way to 50,000 GitHub contributions.</p>
+</header>
+<div class="grid">
+  <article aria-label="Contribution checkpoints">
+    <p class="label">Winter contribution trail</p>
+    <p class="count" id="total">—</p>
+    <p class="muted">GitHub contributions in the past year</p>
+    <p class="next" id="next">Loading the latest checkpoint…</p>
+    <div class="track">
+      <svg class="sleigh" aria-hidden="true" viewBox="-25 -18 52 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-19-4h32l5-7M-17-4l5 8h19l6-8M-23 8q3 4 7 4h29q8 0 9-5"/>
+        <path d="M-17-5v-8h10v8m3 0v-11h11v11" stroke="#f79692"/>
+      </svg>
+      <progress max="50000" value="0" aria-label="Progress towards 50,000 contributions"></progress>
+    </div>
+    <div class="stops" aria-label="Explore the milestones"></div>
+    <p id="checkpoint" aria-live="polite"></p>
+  </article>
+  <article aria-labelledby="new-year-heading">
+    <p class="label">New Year countdown</p>
+    <h2 id="new-year-heading">Hello, 2027</h2>
+    <p class="muted"><time id="midnight" datetime="2027-01-01T00:00:00+05:30">January 1, midnight IST</time></p>
+    <div class="clock" role="timer" aria-label="Time until midnight in India">
+      <div class="unit"><strong id="days">—</strong><span>Days</span></div>
+      <div class="unit"><strong id="hours">—</strong><span>Hours</span></div>
+      <div class="unit"><strong id="minutes">—</strong><span>Minutes</span></div>
+      <div class="unit"><strong id="seconds">—</strong><span>Seconds</span></div>
+    </div>
+    <p id="celebration" class="label" hidden>Happy New Year!</p>
+  </article>
+</div>
+<footer><a href="https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description">GitHub contribution calendar</a> · Scheduled refresh every 15 minutes <span id="snapshot-time"></span></footer>
+</main>
+</body>
+</html>

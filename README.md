@@ -4,6 +4,13 @@ I build distributed backends, developer tools, and multilingual AI systems.
 
 [Website](https://ashutoshwork.space) · [LinkedIn](https://www.linkedin.com/in/ashutoshyadav256/) · [Cmplxity](https://www.linkedin.com/company/cmplxity/)
 
+## Winter contribution trail
+
+[![The 50K Sleigh Run with five contribution milestones and a New Year countdown](assets/winter-trail.svg)](https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/)
+
+[Explore the milestones and open the live countdown](https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/)
+
+
 ## Selected projects
 
 | Project | What it does |

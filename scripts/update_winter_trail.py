@@ -1,0 +1,144 @@
+"""Refresh the winter trail from the total visible on the GitHub profile."""
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+ACCOUNT = "Ashutosh-Yadav-256"
+MILESTONES = tuple(range(10_000, 50_001, 10_000))
+GOAL = MILESTONES[-1]
+TOTAL_ID = "js-contribution-activity-description"
+
+
+class CalendarHeading(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.reading = False
+        self.parts = []
+        self.found = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "h2" and dict(attrs).get("id") == TOTAL_ID:
+            self.reading = True
+            self.found = True
+
+    def handle_endtag(self, tag):
+        if tag == "h2":
+            self.reading = False
+
+    def handle_data(self, text):
+        if self.reading:
+            self.parts.append(text)
+
+
+def parse_total(markup):
+    heading = CalendarHeading()
+    heading.feed(markup)
+    title = " ".join("".join(heading.parts).split())
+    match = re.fullmatch(r"([\d,]+) contributions? in the last year", title)
+    if not heading.found or not match:
+        raise ValueError("GitHub did not return the expected last-year contribution total.")
+    return int(match[1].replace(",", ""))
+
+
+def fetch_total():
+    url = f"https://github.com/users/{ACCOUNT}/contributions"
+    request = Request(url, headers={
+        "Accept": "text/html",
+        "Accept-Language": "en-US",
+        "User-Agent": f"{ACCOUNT} public-profile contribution display",
+    })
+    with urlopen(request, timeout=25) as response:
+        return parse_total(response.read().decode("utf-8"))
+
+
+def point(total):
+    return round(52 + 1002 * min(total, GOAL) / GOAL, 1)
+
+
+def make_card(total):
+    next_stop = next((stop for stop in MILESTONES if stop > total), None)
+    stage = "50K reached" if next_stop is None else f"{next_stop-total:,} to {next_stop//1000}K"
+    stops = []
+    for milestone in MILESTONES:
+        x = point(milestone)
+        reached = milestone <= total
+        accent = "#a3dfbf" if reached else "#f5cf90"
+        fill = "#23443e" if reached else "#1b273b"
+        icon = '<path d="m-6 0 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' if reached else '<path d="M-4 0h8M0-4v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+        stops.append(f'<g transform="translate({x} 209)" color="{accent}">'
+                     f'<circle r="13" fill="{fill}" stroke="{accent}" stroke-width="1.5"/>{icon}'
+                     f'<text y="39" text-anchor="middle" class="small" fill="{accent}">{milestone//1000}K</text></g>')
+
+    snow = "".join(
+        f'<circle cx="{(i * 149 + 23) % 1120}" cy="{(i * 47 + 13) % 190}" r="{2.1 if i % 6 == 0 else 1.4}"/>'
+        for i in range(60)
+    )
+    position = point(total)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 332" width="1120" height="332" role="img" aria-labelledby="title desc">
+<title id="title">The 50K Sleigh Run</title>
+<desc id="desc">{total:,} GitHub contributions in the past year. {stage}. Five milestones from 10,000 to 50,000. New Year begins January 1, 2027 at midnight India time.</desc>
+<defs>
+  <linearGradient id="night" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101c34"/><stop offset="1" stop-color="#1b373c"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#66a9ad"/><stop offset="1" stop-color="#c8edaa"/></linearGradient>
+  <clipPath id="frame"><rect width="1120" height="332" rx="15"/></clipPath>
+</defs>
+<style>
+  .mono,.small {{font-family: ui-monospace,"SFMono-Regular",Consolas,monospace}}
+  .mono {{font-size:19px;letter-spacing:1.3px;font-weight:700}}
+  .small {{font-size:22px;font-weight:700}}
+  .number {{font:700 74px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}}
+  .detail {{font:600 29px system-ui,-apple-system,"Segoe UI",sans-serif}}
+  .snow {{animation: snowfall 5s ease-in-out infinite alternate}}
+  @keyframes snowfall {{to {{transform:translate(9px,19px);opacity:.45}}}}
+  @media (prefers-reduced-motion: reduce) {{ .snow {{ animation: none; }} }}
+</style>
+<g clip-path="url(#frame)">
+  <rect width="1120" height="332" fill="url(#night)"/>
+  <g class="snow" fill="#8db5c8" opacity=".28">{snow}</g>
+  <path d="M0 214Q161 172 345 224T688 212T1120 199V332H0Z" fill="#0d1a2e" opacity=".6"/>
+  <rect x="0" y="267" width="1120" height="65" fill="#0a1627"/>
+  <path d="M0 267H1120" stroke="#395664"/>
+  <text x="46" y="37" class="mono" fill="#f5cf90">WINTER CONTRIBUTION TRAIL</text>
+  <text x="42" y="119" class="number" fill="#f4f8fc">{total:,}</text>
+  <text x="47" y="157" class="mono" fill="#b0c6d8">GITHUB CONTRIBUTIONS IN THE PAST YEAR</text>
+  <text x="1063" y="46" text-anchor="end" class="mono" fill="#a3dfbf">THE 50K SLEIGH RUN</text>
+  <text x="1063" y="88" text-anchor="end" class="detail" fill="#f6d499">{stage}</text>
+  <path d="M52 209H1054" stroke="#536b78" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <path d="M52 209H{position}" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>
+  {''.join(stops)}
+  <g transform="translate({position} 182)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-19-4h32l5-7M-17-4l5 8h19l6-8M-23 8q3 4 7 4h29q8 0 9-5" stroke="#fbca83" stroke-width="2.5"/>
+    <path d="M-17-5v-8h10v8m3 0v-11h11v11" stroke="#f79692" stroke-width="2.5"/>
+  </g>
+  <text x="47" y="306" class="small" fill="#f5cf90">NEW YEAR 2027</text>
+  <text x="257" y="306" class="mono" fill="#b0c6d8">JAN 1 · MIDNIGHT IST</text>
+  <text x="1063" y="306" text-anchor="end" class="mono" fill="#a3dfbf">OPEN LIVE COUNTDOWN  →</text>
+</g>
+<rect x=".5" y=".5" width="1119" height="331" rx="15" fill="none" stroke="#385362"/>
+</svg>
+"""
+
+
+def main():
+    data_path = ROOT / "docs" / "winter-data.json"
+    card_path = ROOT / "assets" / "winter-trail.svg"
+    total = fetch_total()
+    snapshot = {
+        "contributions": total,
+        "milestones": list(MILESTONES),
+    }
+    previous = json.loads(data_path.read_text(encoding="utf-8")) if data_path.exists() else {}
+    stable = {key: previous.get(key) for key in snapshot}
+    if stable != snapshot or set(previous) != set(snapshot) | {"updatedAt"}:
+        snapshot["updatedAt"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        data_path.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8", newline="\n")
+    card_path.write_text(make_card(total), encoding="utf-8", newline="\n")
+    print(f"{total:,} contributions in the past year")
+
+
+if __name__ == "__main__":
+    main()
