@@ -1,0 +1,16 @@
+![Ashutosh Yadav, founder of Cmplxity, beside an ASCII rendering of his GitHub avatar](assets/profile-banner.png)
+
+I build distributed backends, developer tools, and multilingual AI systems.
+
+[Website](https://ashutoshwork.space) · [LinkedIn](https://www.linkedin.com/in/ashutoshyadav256/) · [Cmplxity](https://www.linkedin.com/company/cmplxity/)
+
+## Selected projects
+
+| Project | What it does |
+| :--- | :--- |
+| [RediForge](https://github.com/Ashutosh-Yadav-256/RediForge) | Implements a Redis-compatible in-memory data store from scratch in Node.js. |
+| [Distributed Order Processing](https://github.com/Ashutosh-Yadav-256/Distributed-order-processing-system) | Coordinates order workflows across Spring Boot services with RabbitMQ and choreography-based sagas. |
+| [ArchStandards](https://github.com/Ashutosh-Yadav-256/ArchStandards) | Enforces architecture rules in pull requests through AST analysis and GitHub Checks. |
+| [ANANTA OCR](https://github.com/Ashutosh-Yadav-256/ANANTA_OCR) | Extracts text, layout, and reading order across 22 scheduled Indian languages and other scripts. |
+| [VAANIX](https://github.com/Ashutosh-Yadav-256/VAANIX) | Generates speech across 10 Indic languages and English. |
+| [Amazon Sentiment Analysis Pipeline](https://github.com/Ashutosh-Yadav-256/Amazon-Sentiment-Analysis-Pipeline) | Processes Amazon reviews with AWS Glue and classifies sentiment with DistilBERT. |
