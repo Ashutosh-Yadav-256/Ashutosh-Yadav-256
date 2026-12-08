@@ -1,4 +1,4 @@
-![Ashutosh Yadav, founder of Cmplxity, beside an ASCII illustration of connected nodes](assets/terminal-banner.png)
+![Ashutosh Yadav, founder of Cmplxity. Santa and two reindeer fly above a snowy cabin in this animated Christmas ASCII scene.](assets/christmas-banner.gif)
 
 I build distributed backends, developer tools, and multilingual AI systems.
 
