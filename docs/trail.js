@@ -36,7 +36,7 @@ function selectMilestone(value) {
 }
 
 function display(data) {
-  if (snapshot && snapshot.updatedAt >= data.updatedAt) return;
+  if (snapshot && Date.parse(snapshot.updatedAt) >= Date.parse(data.updatedAt)) return;
   const goal = data.milestones.at(-1);
   const total = data.contributions;
   const next = data.milestones.find((mark) => mark > total);
