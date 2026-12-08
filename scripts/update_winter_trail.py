@@ -10,7 +10,6 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNT = "Ashutosh-Yadav-256"
 MILESTONES = tuple(range(10_000, 50_001, 10_000))
-GOAL = MILESTONES[-1]
 TOTAL_ID = "js-contribution-activity-description"
 
 
@@ -66,75 +65,9 @@ def fetch_calendar():
         return parse_calendar(response.read().decode("utf-8"))
 
 
-def point(total):
-    return round(52 + 1002 * min(total, GOAL) / GOAL, 1)
 
-
-def make_card(total):
-    next_stop = next((stop for stop in MILESTONES if stop > total), None)
-    stage = "50K reached" if next_stop is None else f"{next_stop-total:,} to {next_stop//1000}K"
-    stops = []
-    for milestone in MILESTONES:
-        x = point(milestone)
-        reached = milestone <= total
-        accent = "#a3dfbf" if reached else "#f5cf90"
-        fill = "#23443e" if reached else "#1b273b"
-        icon = '<path d="m-6 0 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' if reached else '<path d="M-4 0h8M0-4v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
-        stops.append(f'<g transform="translate({x} 209)" color="{accent}">'
-                     f'<circle r="13" fill="{fill}" stroke="{accent}" stroke-width="1.5"/>{icon}'
-                     f'<text y="39" text-anchor="middle" class="small" fill="{accent}">{milestone//1000}K</text></g>')
-
-    snow = "".join(
-        f'<circle cx="{(i * 149 + 23) % 1120}" cy="{(i * 47 + 13) % 190}" r="{2.1 if i % 6 == 0 else 1.4}"/>'
-        for i in range(60)
-    )
-    position = point(total)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 332" width="1120" height="332" role="img" aria-labelledby="title desc">
-<title id="title">The 50K Sleigh Run</title>
-<desc id="desc">{total:,} GitHub contributions in the past year. {stage}. Five milestones from 10,000 to 50,000.</desc>
-<defs>
-  <linearGradient id="night" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101c34"/><stop offset="1" stop-color="#1b373c"/></linearGradient>
-  <linearGradient id="trail"><stop stop-color="#66a9ad"/><stop offset="1" stop-color="#c8edaa"/></linearGradient>
-  <clipPath id="frame"><rect width="1120" height="332" rx="15"/></clipPath>
-</defs>
-<style>
-  .mono,.small {{font-family: ui-monospace,"SFMono-Regular",Consolas,monospace}}
-  .mono {{font-size:19px;letter-spacing:1.3px;font-weight:700}}
-  .small {{font-size:22px;font-weight:700}}
-  .number {{font:700 74px system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}}
-  .detail {{font:600 29px system-ui,-apple-system,"Segoe UI",sans-serif}}
-  .snow {{animation: snowfall 5s ease-in-out infinite alternate}}
-  @keyframes snowfall {{to {{transform:translate(9px,19px);opacity:.45}}}}
-  @media (prefers-reduced-motion: reduce) {{ .snow {{ animation: none; }} }}
-</style>
-<g clip-path="url(#frame)">
-  <rect width="1120" height="332" fill="url(#night)"/>
-  <g class="snow" fill="#8db5c8" opacity=".28">{snow}</g>
-  <path d="M0 214Q161 172 345 224T688 212T1120 199V332H0Z" fill="#0d1a2e" opacity=".6"/>
-  <rect x="0" y="267" width="1120" height="65" fill="#0a1627"/>
-  <path d="M0 267H1120" stroke="#395664"/>
-  <text x="46" y="37" class="mono" fill="#f5cf90">WINTER CONTRIBUTION TRAIL</text>
-  <text x="42" y="119" class="number" fill="#f4f8fc">{total:,}</text>
-  <text x="47" y="157" class="mono" fill="#b0c6d8">GITHUB CONTRIBUTIONS IN THE PAST YEAR</text>
-  <text x="1063" y="46" text-anchor="end" class="mono" fill="#a3dfbf">THE 50K SLEIGH RUN</text>
-  <text x="1063" y="88" text-anchor="end" class="detail" fill="#f6d499">{stage}</text>
-  <path d="M52 209H1054" stroke="#536b78" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
-  <path d="M52 209H{position}" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>
-  {''.join(stops)}
-  <g transform="translate({position} 182)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-19-4h32l5-7M-17-4l5 8h19l6-8M-23 8q3 4 7 4h29q8 0 9-5" stroke="#fbca83" stroke-width="2.5"/>
-    <path d="M-17-5v-8h10v8m3 0v-11h11v11" stroke="#f79692" stroke-width="2.5"/>
-  </g>
-  <text x="1063" y="306" text-anchor="end" class="mono" fill="#a3dfbf">OPEN LIVE COUNTDOWN  →</text>
-</g>
-<rect x=".5" y=".5" width="1119" height="331" rx="15" fill="none" stroke="#385362"/>
-</svg>
-"""
-
-
-
-def make_calendar(total, days):
-    tones = ("#253552", "#41646a", "#629780", "#9ac6a0", "#ffcc84")
+def make_calendar(days):
+    tones = ("#1E293B", "#256052", "#10B981", "#8ED5B8", "#F5D061")
     starting_date = min(days)
     sunday = starting_date - timedelta(days=(starting_date.weekday() + 1) % 7)
     recent_month = None
@@ -154,18 +87,22 @@ def make_calendar(total, days):
                      for i, tone in enumerate(tones))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 293" width="1120" height="293" role="img" aria-labelledby="title desc">
 <title id="title">Winter contribution calendar</title>
-<desc id="desc">{total:,} GitHub contributions in the past year. Each square shows the activity level for one day.</desc>
+<desc id="desc">Daily GitHub activity across the past year.</desc>
 <defs>
-  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#192648"/><stop offset="1" stop-color="#233d50"/></linearGradient>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#090D16"/><stop offset="1" stop-color="#0D1322"/></linearGradient>
   <pattern id="wax" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
     <path d="M0 1h5m-4 3h3" stroke="#ffe8bc" opacity=".12" stroke-width=".7"/>
   </pattern>
+  <filter id="crayon" x="-10%" y="-20%" width="120%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".084" numOctaves="3" seed="27" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
 </defs>
-<rect x=".5" y=".5" width="1119" height="292" rx="14" fill="url(#sky)" stroke="#52657b"/>
-<path d="M0 270q121-34 237-17t244 12q118-34 229-13t210 7 200-21v54H0Z" fill="#101e37" opacity=".53"/>
+<rect x=".5" y=".5" width="1119" height="292" rx="14" fill="url(#sky)" stroke="#1E293B"/>
+<path d="M0 270q121-34 237-17t244 12q118-34 229-13t210 7 200-21v54H0Z" fill="#1E293B" opacity=".35"/>
 <g font-family="ui-monospace,Consolas,monospace">
-  <text x="45" y="42" fill="#ffda9a" font-size="25" font-weight="700" letter-spacing="1.2">WINTER CONTRIBUTION CALENDAR</text>
-  <text x="46" y="72" fill="#c7d9e6" font-size="17">{total:,} contributions in the past year</text>
+  <text x="45" y="42" fill="#F5D061" font-size="25" font-weight="700" letter-spacing="1.2">WINTER CONTRIBUTION CALENDAR</text>
+  <text x="46" y="72" fill="#c7d9e6" font-size="17">Daily GitHub activity over the past year</text>
   <g fill="#bdcedf" font-size="15">
     {''.join(labels)}
     <text x="45" y="141">Mon</text><text x="45" y="177">Wed</text><text x="45" y="213">Fri</text>
@@ -174,7 +111,7 @@ def make_calendar(total, days):
 </g>
 {''.join(cells)}
 {legend}
-<path d="M1038 42h18m-9-9v18m29 6h10m-5-5v10m-65 1h7m-3-4v8" stroke="#e7cc9f" stroke-width="2" stroke-linecap="round" opacity=".74"/>
+<path d="M1038 42h18m-9-9v18m29 6h10m-5-5v10m-65 1h7m-3-4v8" stroke="#F5D061" stroke-width="2" stroke-linecap="round" opacity=".72" filter="url(#crayon)"/>
 </svg>
 """
 
@@ -189,7 +126,7 @@ def publish_images(root, images):
 
     for name, svg in images.items():
         reference = re.compile(
-            rf"(?<=\()(assets/{name}\.svg|assets/winter-live/{name}-[a-f0-9]{{12}}\.svg)(?=\))"
+            rf'(?:(?<=\()|(?<=src="))(assets/{name}\.svg|assets/winter-live/{name}-[a-f0-9]{{12}}\.svg)(?=\)|")'
         )
         matches = reference.findall(updated)
         if len(matches) != 1:
@@ -217,8 +154,7 @@ def main():
     data_path = ROOT / "docs" / "winter-data.json"
     total, days = fetch_calendar()
     publish_images(ROOT, {
-        "winter-trail": make_card(total),
-        "winter-calendar": make_calendar(total, days),
+        "winter-calendar": make_calendar(days),
     })
     snapshot = {
         "contributions": total,

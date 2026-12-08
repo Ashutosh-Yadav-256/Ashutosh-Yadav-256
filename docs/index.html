@@ -228,6 +228,11 @@ footer a {
     padding-top:24px;
   }
 }
+  .countdown-only { display: none; }
+
+  body:has(#new-year-heading:target) .trail-only { display: none; }
+  body:has(#new-year-heading:target) .countdown-only { display: block; }
+  body:has(#new-year-heading:target) .grid { grid-template-columns: minmax(0, 560px); }
 </style>
 <script src="./trail.js" defer></script>
 </head>
@@ -237,11 +242,12 @@ footer a {
 <a href="https://github.com/Ashutosh-Yadav-256">← Back to GitHub profile</a>
 <header>
   <p class="label">Ashutosh Yadav</p>
-  <h1>The 50K Sleigh Run</h1>
-  <p class="muted">Five checkpoints on the way to 50,000 GitHub contributions.</p>
+  <h1 class="trail-only">The 50K Sleigh Run</h1>
+  <h1 class="countdown-only">Winter 2026 → 2027</h1>
+  <p class="muted trail-only">Five checkpoints on the way to 50,000 GitHub contributions.</p>
 </header>
 <div class="grid">
-  <article aria-label="Contribution checkpoints">
+  <article class="trail-only" aria-label="Contribution checkpoints">
     <p class="label">Winter contribution trail</p>
     <p class="count" id="total">—</p>
     <p class="muted">GitHub contributions in the past year</p>
@@ -269,7 +275,7 @@ footer a {
     <p id="celebration" class="label" hidden>Happy New Year!</p>
   </article>
 </div>
-<footer><a href="https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description">GitHub contribution calendar</a> · GitHub is checked every 5 minutes <span id="snapshot-time"></span></footer>
+<footer class="trail-only"><a href="https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description">GitHub contribution calendar</a> · GitHub is checked every 5 minutes <span id="snapshot-time"></span></footer>
 </main>
 </body>
 </html>
