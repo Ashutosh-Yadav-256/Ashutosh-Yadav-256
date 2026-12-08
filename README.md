@@ -6,11 +6,11 @@ I build distributed backends, developer tools, and multilingual AI systems.
 
 ## Winter contribution trail
 
-[![The 50K Sleigh Run with five contribution milestones and a New Year countdown](assets/winter-live/winter-trail-1f3979073133.svg)](https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/)
+[![The 50K Sleigh Run with five contribution milestones and a New Year countdown](assets/winter-live/winter-trail-d379c36de1bf.svg)](https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/)
 
 [Explore the milestones and open the live countdown](https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/)
 
-[![Winter contribution calendar with a snow-themed GitHub activity heatmap](assets/winter-live/winter-calendar-fe767ad5439d.svg)](https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description)
+[![Winter contribution calendar with a snow-themed GitHub activity heatmap](assets/winter-live/winter-calendar-6cd7186a450c.svg)](https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description)
 
 ## Selected projects
 
