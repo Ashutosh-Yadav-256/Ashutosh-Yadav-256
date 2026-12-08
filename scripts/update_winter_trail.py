@@ -1,5 +1,5 @@
 """Refresh the winter trail from the total visible on the GitHub profile."""
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -19,9 +19,17 @@ class CalendarHeading(HTMLParser):
         self.reading = False
         self.parts = []
         self.found = False
+        self.days = {}
 
     def handle_starttag(self, tag, attrs):
-        if tag == "h2" and dict(attrs).get("id") == TOTAL_ID:
+        attributes = dict(attrs)
+        if tag == "td" and "ContributionCalendar-day" in attributes.get("class", "").split():
+            value = date.fromisoformat(attributes["data-date"])
+            level = int(attributes["data-level"])
+            if not 0 <= level <= 4:
+                raise ValueError("GitHub returned an unexpected activity level.")
+            self.days[value] = level
+        if tag == "h2" and attributes.get("id") == TOTAL_ID:
             self.reading = True
             self.found = True
 
@@ -34,17 +42,19 @@ class CalendarHeading(HTMLParser):
             self.parts.append(text)
 
 
-def parse_total(markup):
+def parse_calendar(markup):
     heading = CalendarHeading()
     heading.feed(markup)
     title = " ".join("".join(heading.parts).split())
     match = re.fullmatch(r"([\d,]+) contributions? in the last year", title)
     if not heading.found or not match:
         raise ValueError("GitHub did not return the expected last-year contribution total.")
-    return int(match[1].replace(",", ""))
+    if len(heading.days) < 350:
+        raise ValueError("GitHub returned an incomplete contribution calendar.")
+    return int(match[1].replace(",", "")), heading.days
 
 
-def fetch_total():
+def fetch_calendar():
     url = f"https://github.com/users/{ACCOUNT}/contributions"
     request = Request(url, headers={
         "Accept": "text/html",
@@ -52,7 +62,7 @@ def fetch_total():
         "User-Agent": f"{ACCOUNT} public-profile contribution display",
     })
     with urlopen(request, timeout=25) as response:
-        return parse_total(response.read().decode("utf-8"))
+        return parse_calendar(response.read().decode("utf-8"))
 
 
 def point(total):
@@ -80,7 +90,7 @@ def make_card(total):
     position = point(total)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 332" width="1120" height="332" role="img" aria-labelledby="title desc">
 <title id="title">The 50K Sleigh Run</title>
-<desc id="desc">{total:,} GitHub contributions in the past year. {stage}. Five milestones from 10,000 to 50,000. New Year begins January 1, 2027 at midnight India time.</desc>
+<desc id="desc">{total:,} GitHub contributions in the past year. {stage}. Five milestones from 10,000 to 50,000.</desc>
 <defs>
   <linearGradient id="night" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101c34"/><stop offset="1" stop-color="#1b373c"/></linearGradient>
   <linearGradient id="trail"><stop stop-color="#66a9ad"/><stop offset="1" stop-color="#c8edaa"/></linearGradient>
@@ -114,8 +124,6 @@ def make_card(total):
     <path d="M-19-4h32l5-7M-17-4l5 8h19l6-8M-23 8q3 4 7 4h29q8 0 9-5" stroke="#fbca83" stroke-width="2.5"/>
     <path d="M-17-5v-8h10v8m3 0v-11h11v11" stroke="#f79692" stroke-width="2.5"/>
   </g>
-  <text x="47" y="306" class="small" fill="#f5cf90">NEW YEAR 2027</text>
-  <text x="257" y="306" class="mono" fill="#b0c6d8">JAN 1 · MIDNIGHT IST</text>
   <text x="1063" y="306" text-anchor="end" class="mono" fill="#a3dfbf">OPEN LIVE COUNTDOWN  →</text>
 </g>
 <rect x=".5" y=".5" width="1119" height="331" rx="15" fill="none" stroke="#385362"/>
@@ -123,10 +131,58 @@ def make_card(total):
 """
 
 
+
+def make_calendar(total, days):
+    tones = ("#253552", "#41646a", "#629780", "#9ac6a0", "#ffcc84")
+    starting_date = min(days)
+    sunday = starting_date - timedelta(days=(starting_date.weekday() + 1) % 7)
+    recent_month = None
+    last_label_x = -100
+    cells, labels = [], []
+    for day, level in sorted(days.items()):
+        week, weekday = divmod((day - sunday).days, 7)
+        x, y = 94 + 18 * week, 112 + 18 * weekday
+        if day.month != recent_month and x - last_label_x >= 43:
+            labels.append(f'<text x="{x}" y="99">{day:%b}</text>')
+            recent_month, last_label_x = day.month, x
+        cells.append(f'<g><title>{day:%B %d, %Y} · GitHub activity level {level} of 4</title>'
+                     f'<rect x="{x}" y="{y}" width="14" height="14" rx="3" fill="{tones[level]}"/>'
+                     f'<rect x="{x}" y="{y}" width="14" height="14" rx="3" fill="url(#wax)"/></g>')
+
+    legend = "".join(f'<rect x="{929 + 19 * i}" y="256" width="14" height="14" rx="3" fill="{tone}"/>'
+                     for i, tone in enumerate(tones))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 293" width="1120" height="293" role="img" aria-labelledby="title desc">
+<title id="title">Winter contribution calendar</title>
+<desc id="desc">{total:,} GitHub contributions in the past year. Each square shows the activity level for one day.</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#192648"/><stop offset="1" stop-color="#233d50"/></linearGradient>
+  <pattern id="wax" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+    <path d="M0 1h5m-4 3h3" stroke="#ffe8bc" opacity=".12" stroke-width=".7"/>
+  </pattern>
+</defs>
+<rect x=".5" y=".5" width="1119" height="292" rx="14" fill="url(#sky)" stroke="#52657b"/>
+<path d="M0 270q121-34 237-17t244 12q118-34 229-13t210 7 200-21v54H0Z" fill="#101e37" opacity=".53"/>
+<g font-family="ui-monospace,Consolas,monospace">
+  <text x="45" y="42" fill="#ffda9a" font-size="25" font-weight="700" letter-spacing="1.2">WINTER CONTRIBUTION CALENDAR</text>
+  <text x="46" y="72" fill="#c7d9e6" font-size="17">{total:,} contributions in the past year</text>
+  <g fill="#bdcedf" font-size="15">
+    {''.join(labels)}
+    <text x="45" y="141">Mon</text><text x="45" y="177">Wed</text><text x="45" y="213">Fri</text>
+    <text x="883" y="268">Less</text><text x="1032" y="268">More</text>
+  </g>
+</g>
+{''.join(cells)}
+{legend}
+<path d="M1038 42h18m-9-9v18m29 6h10m-5-5v10m-65 1h7m-3-4v8" stroke="#e7cc9f" stroke-width="2" stroke-linecap="round" opacity=".74"/>
+</svg>
+"""
+
+
 def main():
     data_path = ROOT / "docs" / "winter-data.json"
     card_path = ROOT / "assets" / "winter-trail.svg"
-    total = fetch_total()
+    calendar_path = ROOT / "assets" / "winter-calendar.svg"
+    total, days = fetch_calendar()
     snapshot = {
         "contributions": total,
         "milestones": list(MILESTONES),
@@ -137,6 +193,7 @@ def main():
         snapshot["updatedAt"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
         data_path.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8", newline="\n")
     card_path.write_text(make_card(total), encoding="utf-8", newline="\n")
+    calendar_path.write_text(make_calendar(total, days), encoding="utf-8", newline="\n")
     print(f"{total:,} contributions in the past year")
 
 

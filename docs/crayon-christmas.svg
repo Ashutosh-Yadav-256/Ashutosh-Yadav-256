@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">A crayon Christmas for Ashutosh Yadav</title>
+  <desc id="desc">Santa and two reindeer fly through falling snow. Smoke drifts from a cabin chimney beside a Christmas tree with blinking lights.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#142044"/>
+      <stop offset=".7" stop-color="#35476a"/>
+      <stop offset="1" stop-color="#5f718c"/>
+    </linearGradient>
+    <linearGradient id="frost" x2="0" y2="1">
+      <stop stop-color="#d2deeb"/>
+      <stop offset="1" stop-color="#9faecc"/>
+    </linearGradient>
+    <linearGradient id="titleFade">
+      <stop stop-color="#121e40" stop-opacity=".96"/>
+      <stop offset=".65" stop-color="#121e40" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#121e40" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hatch" width="8" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+      <path d="M0 1h8M2 4h4m-6 2h3" stroke="#f7e3c6" stroke-width=".8" opacity=".25"/>
+      <path d="M3 0h4M0 5h8" stroke="#142445" stroke-width=".8" opacity=".18"/>
+    </pattern>
+    <pattern id="stripes" width="14" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 1h14M3 4h7M0 7h6" stroke="#ffd099" stroke-width="1" opacity=".3"/>
+    </pattern>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" seed="23" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.89  0 0 0 0 0.77  0 0 0 -0.45 0.51"/>
+    </filter>
+    <filter id="glow" x="-250%" y="-250%" width="600%" height="600%">
+      <feGaussianBlur stdDeviation="3.7"/>
+    </filter>
+    <clipPath id="edge"><rect x="1" y="1" width="1118" height="418" rx="15"/></clipPath>
+    <path id="hill" d="M-16 388Q157 303 360 356t285-8q154-49 270-21t228-11v112H-16Z"/>
+    <path id="pine" d="m0-67 12 23-5-1 16 22-8-1 19 22q-16 4-29 1v8h-9V0q-15 4-29-1l18-24-8 3 15-25-5 3Z"/>
+    <g id="flake">
+      <path d="M-4 0h8M-2-3.4l4 6.8M-2 3.4l4-6.8" fill="none" stroke="#fff3dc" stroke-width="1.35" stroke-linecap="round"/>
+      <circle r="2" fill="#fff3dc"/>
+    </g>
+    <g id="snow">
+      <use href="#flake" x="90" y="56"/><use href="#flake" x="328" y="83"/><use href="#flake" x="547" y="32"/>
+      <use href="#flake" x="692" y="105"/><use href="#flake" x="844" y="58"/><use href="#flake" x="1051" y="80"/>
+      <use href="#flake" x="46" y="189"/><use href="#flake" x="447" y="154"/><use href="#flake" x="586" y="198"/>
+      <use href="#flake" x="760" y="188"/><use href="#flake" x="970" y="182"/><use href="#flake" x="1112" y="214"/>
+      <use href="#flake" x="173" y="264"/><use href="#flake" x="356" y="240"/><use href="#flake" x="512" y="282"/>
+      <use href="#flake" x="693" y="270"/><use href="#flake" x="825" y="252"/><use href="#flake" x="1025" y="289"/>
+      <use href="#flake" x="49" y="370"/><use href="#flake" x="226" y="342"/><use href="#flake" x="453" y="369"/>
+      <use href="#flake" x="641" y="391"/><use href="#flake" x="875" y="370"/><use href="#flake" x="1094" y="355"/>
+      <path d="M34 113h1m93 37h1m104-26h1m135-2h1m83 99h1m142-91h1m119 27h1m111-13h1m225-23h1M33 309h1m145-7h1m102 24h1m149-14h1m119 19h1m55-22h1m108 43h1m282-28h1m67-78h1M16 20h1m128 13h1m119-12h1m174 19h1m162-14h1m177 8h1m220-13h1" stroke="#e5ebf2" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+    <g id="deer" stroke="#603e3c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M16 27Q2 28 0 17q10 0 17 5m35 6 14-18 13 3-8 17-10 10q-16 7-41-2Q7 37 12 28Z" fill="#cb8b60"/>
+      <path d="M64 14q1-11 10-12l15 8 1 9-12 4-11-5m0-8-7-7q-6-10 3-8l10 8" fill="#dc9a68"/>
+      <path d="M76 1 71-10l2-8m-2 8-8-4m16 16 3-12 6-6m-6 6 7-1" stroke="#efc794" stroke-width="3.2" fill="none"/>
+      <path d="M26 38l-9 11-13 1m32-10-4 10-11 7m33-17 8 11 14-3m-11-16 10 9 11-5" stroke="#ca946e" stroke-width="4.2" fill="none"/>
+      <path d="M61 19q8 8 16 7" stroke="#a73747" stroke-width="4" fill="none"/>
+      <circle cx="79" cy="10" r="1.7" fill="#362638" stroke="none"/>
+      <circle cx="89" cy="15" r="3.4" fill="#f27878" stroke="none"/>
+      <path d="M17 29q17 7 39 3" fill="none" stroke="#f1bb8b" stroke-width="2.5" opacity=".78"/>
+    </g>
+    <g id="flight" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M113 37q37 23 88 1 22 12 62-3" fill="none" stroke="#edba7d" stroke-width="2" stroke-dasharray="6 3"/>
+      <use href="#deer" transform="translate(155 12) rotate(-7 40 30)"/>
+      <use href="#deer" transform="translate(252 0) rotate(-9 40 30)"/>
+      <path d="M9 54Q4 46 8 34q6-17 26-12 14 7 11 33Z" fill="#658663" stroke="#344d48" stroke-width="3"/>
+      <path d="m16 25 6-6 7 6m-14 6 16-3" fill="none" stroke="#d7b477" stroke-width="2.5"/>
+      <path d="M43 63q-1-18 9-35 10-11 23-5 8 7 12 21l13 13-4 9Z" fill="#b84351" stroke="#602f46" stroke-width="3.4"/>
+      <path d="M67 39q18 0 25-6l17 1" fill="none" stroke="#cf5460" stroke-width="8.5"/>
+      <path d="m96 35 8-1" stroke="#f8e6c5" stroke-width="6.6"/><circle cx="110" cy="35" r="4" fill="#e3b59c"/>
+      <path d="M52 19q-2-12 13-16 10 2 14 12l-1 12-15 6-9-5Z" fill="#edb48a" stroke="#7a4d53" stroke-width="2.5"/>
+      <path d="M58 20q5 3 13 0 7 2 6 8-5 15-18 13l-6-11Z" fill="#f9e6c6" stroke="#c6a88e" stroke-width="1.8"/>
+      <path d="M50 16q-5-19 11-25 8-2 15 7l6 11-17-1Z" fill="#d45b60" stroke="#843b51" stroke-width="2.5"/>
+      <path d="m49 16 29-6" stroke="#f4e2bf" stroke-width="5.5"/><circle cx="82" cy="9" r="4.8" fill="#fff0d0"/>
+      <circle cx="70" cy="17" r="1.7" fill="#483543"/>
+      <path d="M12 64q33 10 90 0l13-15 10 4q-3 17-17 22-64 12-96-1Z" fill="#ab414e" stroke="#723349" stroke-width="3.8"/>
+      <path d="M12 63q46 10 90 0l13-14m-99 22q36 11 74 1" fill="none" stroke="#efac75" stroke-width="2.8"/>
+      <path d="m30 78 7 8m55-9 7 5M7 86q44 11 106-2 15-5 15-12" fill="none" stroke="#f6c388" stroke-width="3.8"/>
+      <path d="M0 59h-25m21 10h-34m32 10h-13" stroke="#ffe1ae" opacity=".56" stroke-width="2.2"/>
+    </g>
+  </defs>
+  <style>
+    #santa-still { display:none }
+    @media (prefers-reduced-motion: reduce) {
+      :root:not(.play-motion) .moving, :root:not(.play-motion) #santa { display:none }
+      :root:not(.play-motion) #santa-still { display:inline }
+    }
+  </style>
+  <g clip-path="url(#edge)">
+    <rect width="1120" height="420" fill="url(#sky)"/>
+    <path d="M600 9Q742 12 773 62T1083 35M651 25Q751 32 819 76T1107 57M652 44Q749 51 810 87T1098 71" fill="none" stroke="#77abac" opacity=".23" stroke-width="8" stroke-linecap="round"/>
+    <path d="M398 54l16-5m109 58 25-5m347-79 18 2m143 88 26 4m-908 4 24-6m-141 91 21-5" fill="none" stroke="#b9bdd4" opacity=".32" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="942" cy="78" r="43" fill="#f8d3a0" stroke="#ecc694" stroke-width="2" stroke-dasharray="11 3 22 1"/>
+    <circle cx="942" cy="78" r="42" fill="url(#hatch)"/>
+    <path d="m-18 353 126-99 92 51 106-101 117 98 75-72 56 48 118-106 82 63 52-28 76 66 111-110 144 112v116Z" fill="#8c9eba" stroke="#a1b4cd" stroke-width="2.5"/>
+    <path d="m254 252 53-47 46 38-36-10-13 13-13-7-19 13m353-41 47-39 51 40-31-10-13 17-17-14-25 10m312-4 44-46 46 36-37-7-14 15-10-12Z" fill="#d6deec"/>
+    <path d="m-18 353 126-99 92 51 106-101 117 98 75-72 56 48 118-106 82 63 52-28 76 66 111-110 144 112v116Z" fill="url(#hatch)"/>
+    <g fill="#496b71" opacity=".87">
+      <use href="#pine" transform="translate(449 337) scale(.72)"/><use href="#pine" transform="translate(485 342) scale(.97)"/>
+      <use href="#pine" transform="translate(527 337) scale(.68)"/><use href="#pine" transform="translate(562 342) scale(.92)"/>
+      <use href="#pine" transform="translate(601 338) scale(.64)"/><use href="#pine" transform="translate(639 333) scale(.86)"/>
+      <use href="#pine" transform="translate(685 336) scale(1.08)"/><use href="#pine" transform="translate(723 338) scale(.7)"/>
+      <use href="#pine" transform="translate(750 337) scale(.79)"/><use href="#pine" transform="translate(899 332) scale(.93)"/>
+      <use href="#pine" transform="translate(933 329) scale(.71)"/><use href="#pine" transform="translate(978 335) scale(.97)"/>
+      <use href="#pine" transform="translate(1090 334) scale(1.12)"/>
+    </g>
+    <use href="#hill" fill="url(#frost)"/><use href="#hill" fill="url(#hatch)"/>
+    <path d="M429 389q35-8 92 1m46-15q57-11 111 3m-115 28q65-10 126-1m194-6q53-9 94 0m59-20 54 3" fill="none" stroke="#687ea4" opacity=".5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M515 382q103-12 156-5m13 15q105-17 204-5m59-25 105 7" fill="none" stroke="#e3eaf0" stroke-width="4.5" stroke-dasharray="28 8 14 5" stroke-linecap="round"/>
+    <path d="M0 0h553v420H0Z" fill="url(#titleFade)"/>
+    <g transform="translate(728 250)" stroke-linejoin="round">
+      <ellipse cx="94" cy="121" rx="105" ry="16" fill="#768baa" opacity=".53"/>
+      <path d="M21 68 66 27l64 2 53 35-6 53-155 3Z" fill="#a26d55" stroke="#68505b" stroke-width="3.5"/>
+      <path d="M21 68 66 27l64 2 53 35-6 53-155 3Z" fill="url(#stripes)"/>
+      <path d="m137 43 1-37 18 2 1 42" fill="#a26b62" stroke="#604b59" stroke-width="3"/>
+      <path d="m134 7 25 2 2-6-24-3Z" fill="#e6edf2" stroke="#b7c9dc" stroke-width="2"/>
+      <path d="M7 66 66 13l75 4 51 46-62 5L69 29 25 69Z" fill="#eef0ed" stroke="#a0b3cb" stroke-width="4"/>
+      <path d="m29 61 39-38 57 39 52-2M85 24l53 33m-26-31 44 29" fill="none" stroke="#bdcce0" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="18 3 8 2"/>
+      <path d="m67 116 1-39 22-2 3 40Z" fill="#5c5362" stroke="#684954" stroke-width="2.5"/>
+      <path d="M38 79h19v23H38Zm86-3h28v25h-28Z" fill="#ffce83" stroke="#764f54" stroke-width="3"/>
+      <path d="M47 79v23m-9-12h19m80-14v25m-12-13h25" stroke="#b77b58" stroke-width="1.8"/>
+      <path d="m18 119 42 1 27-3 31 1 16-3 50 3" fill="none" stroke="#e3eaf1" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="smoke" class="moving" fill="#dbe0eb">
+      <g transform="translate(876 250)">
+        <g opacity=".65">
+          <path d="M-10 0q-11-8 3-15 13-7 18 2 14 1 10 10Q10 6-10 0Z"/>
+          <path d="M-5-5q9-5 22-2" stroke="#f5e9d9" stroke-width="2" fill="none" opacity=".6"/>
+          <animateTransform attributeName="transform" type="translate" values="0 0;12 -19;37 -46;72 -61" dur="4.8s" begin="-1.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;.55;.42;0" dur="4.8s" begin="-1.8s" repeatCount="indefinite"/>
+        </g>
+        <g opacity=".48">
+          <path d="M-7 0q-12-10-1-16 12-7 20 0 16-2 17 8Q22 5-7 0Z"/>
+          <animateTransform attributeName="transform" type="translate" values="0 0;15 -22;44 -43;77 -56" dur="4.8s" begin="-3.9s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;.43;.34;0" dur="4.8s" begin="-3.9s" repeatCount="indefinite"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(1008 361)" stroke-linejoin="round">
+      <ellipse cx="1" cy="16" rx="79" ry="10" fill="#6f86a0" opacity=".58"/>
+      <use href="#pine" transform="scale(2.02)" fill="#337063" stroke="#2e5155" stroke-width="1.9"/>
+      <use href="#pine" transform="scale(2.02)" fill="url(#hatch)"/>
+      <path d="M-18-100q4 6 30 8m-49 22q24 9 66 8m-84 27q42 10 98 7m-101 19q27 6 52 5" fill="none" stroke="#9ab6ad" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 2 16 3" opacity=".8"/>
+      <path d="M0-153l3 8 9 1-7 5 2 8-7-5-7 5 2-8-7-5 9-1Z" fill="#ffda89" stroke="#f3bc73" stroke-width="1.7"/>
+      <path d="M-9-104q15 10 26 5m-46 19q30 13 60 6m-71 18q41 16 80 11m-91 19q61 18 107 11" fill="none" stroke="#b7a579" opacity=".65" stroke-width="1.5"/>
+      <g fill="#f8d780"><circle cx="-14" cy="-78" r="4"/><circle cx="17" cy="-51" r="4.2"/><circle cx="-33" cy="-17" r="4.5"/><circle cx="43" cy="-14" r="4.5"/></g>
+      <g fill="#ef8c8d"><circle cx="15" cy="-98" r="4"/><circle cx="-28" cy="-55" r="4.4"/><circle cx="10" cy="-20" r="4.4"/></g>
+      <g fill="#b6e1bd"><circle cx="1" cy="-71" r="4"/><circle cx="40" cy="-40" r="4.2"/><circle cx="-7" cy="-13" r="4.2"/></g>
+      <g class="moving" fill="#ffe8a5" filter="url(#glow)">
+        <circle cx="-14" cy="-78" r="6"/><circle cx="17" cy="-51" r="6"/><circle cx="-33" cy="-17" r="7"/><circle cx="43" cy="-14" r="7"/>
+        <animate attributeName="opacity" values=".16;.95;.26;.85;.16" dur="2.7s" repeatCount="indefinite"/>
+      </g>
+      <g class="moving" fill="#ff8f8f" filter="url(#glow)">
+        <circle cx="15" cy="-98" r="6"/><circle cx="-28" cy="-55" r="7"/><circle cx="10" cy="-20" r="7"/>
+        <animate attributeName="opacity" values=".12;.9;.2;.12" dur="1.9s" begin="-.8s" repeatCount="indefinite"/>
+      </g>
+      <g class="moving" fill="#a6fbd4" filter="url(#glow)">
+        <circle cx="1" cy="-71" r="6"/><circle cx="40" cy="-40" r="7"/><circle cx="-7" cy="-13" r="7"/>
+        <animate attributeName="opacity" values=".18;.88;.3;.18" dur="2.3s" begin="-1.3s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g transform="translate(561 117)">
+      <use id="santa-still" href="#flight"/>
+      <g id="santa">
+        <use href="#flight"/>
+        <animateTransform attributeName="transform" type="translate" values="-22 11;36 -1;101 -21;165 -38" keyTimes="0;.35;.7;1" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".55;1;1;0" keyTimes="0;.12;.74;1" dur="9s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g class="moving" opacity=".77">
+      <use href="#snow" transform="translate(0 -420)"/><use href="#snow"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-28 420" dur="12s" repeatCount="indefinite"/>
+    </g>
+    <g fill="#fff0d8">
+      <text x="57" y="83" font-family="ui-monospace,Consolas,monospace" font-size="21" font-weight="700" letter-spacing="2.7" fill="#f8d08f">MERRY CHRISTMAS</text>
+      <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="76" letter-spacing="-2">
+        <text x="52" y="173">ASHUTOSH</text><text x="52" y="254">YADAV</text>
+      </g>
+      <path d="M58 278q32-3 63 0m-54 3 41-1" stroke="#f3c488" stroke-width="2.7" stroke-linecap="round"/>
+      <text x="57" y="321" font-family="ui-monospace,Consolas,monospace" font-size="20" font-weight="700" letter-spacing="1.5" fill="#c0ded7">FOUNDER / CMPLXITY</text>
+    </g>
+    <rect width="1120" height="420" filter="url(#paper)" opacity=".42" pointer-events="none" style="mix-blend-mode:soft-light"/>
+  </g>
+  <rect x="1" y="1" width="1118" height="418" rx="15" fill="none" stroke="#9d9bb4" stroke-width="2"/>
+</svg>

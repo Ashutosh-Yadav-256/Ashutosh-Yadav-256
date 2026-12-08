@@ -1,4 +1,4 @@
-![Ashutosh Yadav, founder of Cmplxity. Santa and two reindeer fly above a snowy cabin in this animated Christmas ASCII scene.](assets/christmas-banner.gif)
+[![Ashutosh Yadav, founder of Cmplxity. A crayon Christmas with Santa, falling snow, chimney smoke, and blinking tree lights.](docs/crayon-christmas.svg)](https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/christmas.html)
 
 I build distributed backends, developer tools, and multilingual AI systems.
 
@@ -10,6 +10,7 @@ I build distributed backends, developer tools, and multilingual AI systems.
 
 [Explore the milestones and open the live countdown](https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/)
 
+[![Winter contribution calendar with a snow-themed GitHub activity heatmap](assets/winter-calendar.svg)](https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description)
 
 ## Selected projects
 

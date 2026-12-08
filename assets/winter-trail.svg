@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 332" width="1120" height="332" role="img" aria-labelledby="title desc">
 <title id="title">The 50K Sleigh Run</title>
-<desc id="desc">49,241 GitHub contributions in the past year. 759 to 50K. Five milestones from 10,000 to 50,000. New Year begins January 1, 2027 at midnight India time.</desc>
+<desc id="desc">49,242 GitHub contributions in the past year. 758 to 50K. Five milestones from 10,000 to 50,000.</desc>
 <defs>
   <linearGradient id="night" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101c34"/><stop offset="1" stop-color="#1b373c"/></linearGradient>
   <linearGradient id="trail"><stop stop-color="#66a9ad"/><stop offset="1" stop-color="#c8edaa"/></linearGradient>
@@ -23,10 +23,10 @@
   <rect x="0" y="267" width="1120" height="65" fill="#0a1627"/>
   <path d="M0 267H1120" stroke="#395664"/>
   <text x="46" y="37" class="mono" fill="#f5cf90">WINTER CONTRIBUTION TRAIL</text>
-  <text x="42" y="119" class="number" fill="#f4f8fc">49,241</text>
+  <text x="42" y="119" class="number" fill="#f4f8fc">49,242</text>
   <text x="47" y="157" class="mono" fill="#b0c6d8">GITHUB CONTRIBUTIONS IN THE PAST YEAR</text>
   <text x="1063" y="46" text-anchor="end" class="mono" fill="#a3dfbf">THE 50K SLEIGH RUN</text>
-  <text x="1063" y="88" text-anchor="end" class="detail" fill="#f6d499">759 to 50K</text>
+  <text x="1063" y="88" text-anchor="end" class="detail" fill="#f6d499">758 to 50K</text>
   <path d="M52 209H1054" stroke="#536b78" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
   <path d="M52 209H1038.8" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>
   <g transform="translate(252.4 209)" color="#a3dfbf"><circle r="13" fill="#23443e" stroke="#a3dfbf" stroke-width="1.5"/><path d="m-6 0 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text y="39" text-anchor="middle" class="small" fill="#a3dfbf">10K</text></g><g transform="translate(452.8 209)" color="#a3dfbf"><circle r="13" fill="#23443e" stroke="#a3dfbf" stroke-width="1.5"/><path d="m-6 0 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text y="39" text-anchor="middle" class="small" fill="#a3dfbf">20K</text></g><g transform="translate(653.2 209)" color="#a3dfbf"><circle r="13" fill="#23443e" stroke="#a3dfbf" stroke-width="1.5"/><path d="m-6 0 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text y="39" text-anchor="middle" class="small" fill="#a3dfbf">30K</text></g><g transform="translate(853.6 209)" color="#a3dfbf"><circle r="13" fill="#23443e" stroke="#a3dfbf" stroke-width="1.5"/><path d="m-6 0 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text y="39" text-anchor="middle" class="small" fill="#a3dfbf">40K</text></g><g transform="translate(1054.0 209)" color="#f5cf90"><circle r="13" fill="#1b273b" stroke="#f5cf90" stroke-width="1.5"/><path d="M-4 0h8M0-4v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><text y="39" text-anchor="middle" class="small" fill="#f5cf90">50K</text></g>
@@ -34,8 +34,6 @@
     <path d="M-19-4h32l5-7M-17-4l5 8h19l6-8M-23 8q3 4 7 4h29q8 0 9-5" stroke="#fbca83" stroke-width="2.5"/>
     <path d="M-17-5v-8h10v8m3 0v-11h11v11" stroke="#f79692" stroke-width="2.5"/>
   </g>
-  <text x="47" y="306" class="small" fill="#f5cf90">NEW YEAR 2027</text>
-  <text x="257" y="306" class="mono" fill="#b0c6d8">JAN 1 · MIDNIGHT IST</text>
   <text x="1063" y="306" text-anchor="end" class="mono" fill="#a3dfbf">OPEN LIVE COUNTDOWN  →</text>
 </g>
 <rect x=".5" y=".5" width="1119" height="331" rx="15" fill="none" stroke="#385362"/>

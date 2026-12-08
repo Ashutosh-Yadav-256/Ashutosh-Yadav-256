@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142044">
+  <title>Christmas in crayon | Ashutosh Yadav</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 1rem/1.5 system-ui, sans-serif;
+      color: #fff0d8;
+      background: #121c38;
+    }
+
+    body { margin: 0; }
+    main {
+      width: min(1120px, calc(100% - 42px));
+      margin: 0 auto;
+      padding: clamp(24px, 6vw, 72px) 0;
+    }
+
+    a { color: #c0ded7; text-underline-offset: .22em; }
+    h1 {
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      letter-spacing: -.055em;
+      line-height: 1.07;
+      margin: 18px 0 24px;
+    }
+
+    object {
+      display: block;
+      width: 100%;
+      aspect-ratio: 8 / 3;
+      background: #142044;
+      border-radius: 15px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 1px solid #d3ac7b;
+      border-radius: 8px;
+      padding: 9px 14px;
+      background: #293957;
+      color: #fff0d8;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 2px solid #f8d08f; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="https://github.com/Ashutosh-Yadav-256">← Back to GitHub profile</a>
+    <h1>Christmas in crayon</h1>
+    <object id="scene" data="./crayon-christmas.svg" type="image/svg+xml"
+            aria-label="Animated Christmas drawing with Santa, reindeer, falling snow, and a lit tree">
+      <a href="./crayon-christmas.svg">Open the Christmas illustration</a>
+    </object>
+    <div class="controls">
+      <button type="button" id="playback" disabled>Pause animation</button>
+      <a href="./crayon-christmas.svg">Open illustration</a>
+    </div>
+  </main>
+  <script>
+    const scene = document.getElementById("scene");
+    const playback = document.getElementById("playback");
+
+    function setupPlayback() {
+      const drawing = scene.contentDocument?.documentElement;
+      if (!drawing || typeof drawing.pauseAnimations !== "function") return;
+      const updateLabel = () => {
+        playback.textContent = drawing.animationsPaused() ? "Play animation" : "Pause animation";
+      };
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        drawing.pauseAnimations();
+      }
+      playback.disabled = false;
+      updateLabel();
+
+      playback.onclick = () => {
+        if (drawing.animationsPaused()) {
+          drawing.classList.add("play-motion");
+          drawing.unpauseAnimations();
+        } else {
+          drawing.pauseAnimations();
+        }
+        updateLabel();
+      };
+    }
+
+    scene.addEventListener("load", setupPlayback);
+    if (scene.contentDocument?.readyState === "complete") setupPlayback();
+  </script>
+</body>
+</html>
