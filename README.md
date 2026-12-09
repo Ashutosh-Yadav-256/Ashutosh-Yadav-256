@@ -68,6 +68,6 @@ Systems engineer and founder building **distributed backends, deterministic deve
 
 <p align="center">
   <a href="https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description">
-    <img src="assets/winter-live/winter-calendar-7a88b26ee532.svg" alt="Winter contribution calendar showing daily GitHub activity levels" width="100%" />
+    <img src="assets/winter-live/winter-calendar-1b67d9480659.svg" alt="Winter contribution calendar showing daily GitHub activity levels" width="100%" />
   </a>
 </p>
