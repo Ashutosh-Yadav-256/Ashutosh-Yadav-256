@@ -65,8 +65,7 @@ def fetch_calendar():
         return parse_calendar(response.read().decode("utf-8"))
 
 
-
-def make_calendar(days):
+def make_calendar(total, days):
     tones = ("#1E293B", "#256052", "#10B981", "#8ED5B8", "#F5D061")
     starting_date = min(days)
     sunday = starting_date - timedelta(days=(starting_date.weekday() + 1) % 7)
@@ -85,9 +84,26 @@ def make_calendar(days):
 
     legend = "".join(f'<rect x="{929 + 19 * i}" y="256" width="14" height="14" rx="3" fill="{tone}"/>'
                      for i, tone in enumerate(tones))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 293" width="1120" height="293" role="img" aria-labelledby="title desc">
+    goal = MILESTONES[-1]
+    trail_start, trail_width = 94, 960
+    trail_end = trail_start + trail_width
+    progress = trail_start + round(trail_width * min(total, goal) / goal, 1)
+    status = f"{max(0, goal - total):,} to 50K" if total < goal else "50K reached"
+    stops = []
+    for milestone in MILESTONES:
+        x = trail_start + round(trail_width * milestone / goal)
+        reached = total >= milestone
+        color = "#8ED5B8" if reached else "#F5D061"
+        mark = '<path d="m-5 0 3 3 6-7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' if reached else '<circle r="2.5" fill="currentColor"/>'
+        stops.append(
+            f'<g transform="translate({x} 356)" color="{color}">'
+            f'<circle r="11" fill="#0D1322" stroke="currentColor" stroke-width="1.6"/>{mark}'
+            f'<text y="37" text-anchor="middle" fill="currentColor" font-size="19" font-weight="700">{milestone//1000}K</text>'
+            '</g>'
+        )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 417" width="1120" height="417" role="img" aria-labelledby="title desc">
 <title id="title">Winter contribution calendar</title>
-<desc id="desc">Daily GitHub activity across the past year.</desc>
+<desc id="desc">Daily GitHub activity across the past year. {total:,} contributions. Milestones at 10K, 20K, 30K, 40K, and 50K. {status}.</desc>
 <defs>
   <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#090D16"/><stop offset="1" stop-color="#0D1322"/></linearGradient>
   <pattern id="wax" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
@@ -98,7 +114,7 @@ def make_calendar(days):
     <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </defs>
-<rect x=".5" y=".5" width="1119" height="292" rx="14" fill="url(#sky)" stroke="#1E293B"/>
+<rect x=".5" y=".5" width="1119" height="416" rx="14" fill="url(#sky)" stroke="#1E293B"/>
 <path d="M0 270q121-34 237-17t244 12q118-34 229-13t210 7 200-21v54H0Z" fill="#1E293B" opacity=".35"/>
 <g font-family="ui-monospace,Consolas,monospace">
   <text x="45" y="42" fill="#F5D061" font-size="25" font-weight="700" letter-spacing="1.2">WINTER CONTRIBUTION CALENDAR</text>
@@ -111,6 +127,14 @@ def make_calendar(days):
 </g>
 {''.join(cells)}
 {legend}
+<path d="M45 288h1030" stroke="#26354A"/>
+<g font-family="ui-monospace,Consolas,monospace">
+  <text x="45" y="320" fill="#F5D061" font-size="20" font-weight="700">CONTRIBUTION MILESTONES</text>
+  <text x="1075" y="320" text-anchor="end" fill="#C7D9E6" font-size="17">{total:,} contributions · {status}</text>
+  <path d="M{trail_start} 356H{trail_end}" stroke="#415067" stroke-width="4" stroke-linecap="round"/>
+  <path d="M{trail_start} 356H{progress}" stroke="#8ED5B8" stroke-width="4" stroke-linecap="round"/>
+  {''.join(stops)}
+</g>
 <path d="M1038 42h18m-9-9v18m29 6h10m-5-5v10m-65 1h7m-3-4v8" stroke="#F5D061" stroke-width="2" stroke-linecap="round" opacity=".72" filter="url(#crayon)"/>
 </svg>
 """
@@ -154,7 +178,7 @@ def main():
     data_path = ROOT / "docs" / "winter-data.json"
     total, days = fetch_calendar()
     publish_images(ROOT, {
-        "winter-calendar": make_calendar(days),
+        "winter-calendar": make_calendar(total, days),
     })
     snapshot = {
         "contributions": total,
