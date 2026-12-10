@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/christmas.html">
-    <img src="docs/crayon-christmas.svg" alt="Ashutosh Yadav, Founder of Cmplxity · Animated crayon Christmas scene for winter 2026–2027" width="100%" />
+    <img src="docs/crayon-christmas.svg" alt="Ashutosh Yadav · Animated crayon Christmas scene for winter 2026–2027" width="100%" />
   </a>
 </p>
 
