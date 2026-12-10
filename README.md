@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/christmas.html">
-    <img src="docs/crayon-christmas.svg" alt="Ashutosh Yadav · Animated crayon Christmas scene for winter 2026–2027" width="100%" />
+    <img src="docs/crayon-winter-banner.svg" alt="Ashutosh Yadav · Animated crayon Christmas scene for winter 2026–2027" width="100%" />
   </a>
 </p>
 
@@ -59,12 +59,6 @@ Systems engineer and founder building **distributed backends, deterministic deve
 </details>
 
 ## 05 / Winter contribution trail · 2026 → 2027
-
-<p align="center">
-  <a href="https://ashutosh-yadav-256.github.io/Ashutosh-Yadav-256/#new-year-heading">
-    <img src="assets/countdown-2027.svg" alt="New Year 2027 countdown to midnight IST. Open the live countdown." width="100%" />
-  </a>
-</p>
 
 <p align="center">
   <a href="https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description">
