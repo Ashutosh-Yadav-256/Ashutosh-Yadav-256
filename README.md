@@ -73,6 +73,6 @@ I’m building **Cmplxity** to catch architecture problems early and am open to 
 
 <p align="center">
   <a href="https://github.com/Ashutosh-Yadav-256#js-contribution-activity-description">
-    <img src="assets/winter-live/winter-calendar-25021da0cd63.svg" alt="Winter contribution calendar and GitHub activity milestones from 10K to 50K" width="100%" />
+    <img src="assets/winter-live/winter-calendar-3eb17e58aa98.svg" alt="Winter contribution calendar and GitHub activity milestones from 10K to 50K" width="100%" />
   </a>
 </p>
